@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="64dp" android:height="64dp"
+            android:viewportWidth="48" android:viewportHeight="48">
+            <group android:name="orbit" android:pivotX="24" android:pivotY="24">
+                <group android:pivotX="24" android:pivotY="24" android:rotation="0">
+                    <path android:fillColor="#FFFFFFFF" android:pathData="M24,3.5 a4.5,4.5 0 1,1 0,9.0 a4.5,4.5 0 1,1 0,-9.0 z" />
+                </group>
+                <group android:pivotX="24" android:pivotY="24" android:rotation="-45">
+                    <path android:fillColor="#FFFFFFFF" android:pathData="M24,4.1 a3.9,3.9 0 1,1 0,7.8 a3.9,3.9 0 1,1 0,-7.8 z" />
+                </group>
+                <group android:pivotX="24" android:pivotY="24" android:rotation="-90">
+                    <path android:fillColor="#FFFFFFFF" android:pathData="M24,4.7 a3.3,3.3 0 1,1 0,6.6 a3.3,3.3 0 1,1 0,-6.6 z" />
+                </group>
+                <group android:pivotX="24" android:pivotY="24" android:rotation="-135">
+                    <path android:fillColor="#FFFFFFFF" android:pathData="M24,5.3 a2.7,2.7 0 1,1 0,5.4 a2.7,2.7 0 1,1 0,-5.4 z" />
+                </group>
+                <group android:pivotX="24" android:pivotY="24" android:rotation="-180">
+                    <path android:fillColor="#FFFFFFFF" android:pathData="M24,5.9 a2.1,2.1 0 1,1 0,4.2 a2.1,2.1 0 1,1 0,-4.2 z" />
+                </group>
+                <group android:pivotX="24" android:pivotY="24" android:rotation="-225">
+                    <path android:fillColor="#FFFFFFFF" android:pathData="M24,6.5 a1.5,1.5 0 1,1 0,3.0 a1.5,1.5 0 1,1 0,-3.0 z" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="orbit">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation"
+                android:valueFrom="0" android:valueTo="1080" android:valueType="floatType"
+                android:duration="3500" android:repeatCount="infinite"
+                android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>

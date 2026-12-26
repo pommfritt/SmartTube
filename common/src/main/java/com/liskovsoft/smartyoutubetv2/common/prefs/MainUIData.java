@@ -18,6 +18,8 @@ import java.util.Collections;
 import java.util.List;
 
 public class MainUIData extends DataChangeBase implements ProfileChangeListener {
+    private static final String LOADING_ANIMATION = "loading_animation";
+    private static final String LOADING_ANIMATION_COLOR = "loading_animation_color";
     private static final String MAIN_UI_DATA = "main_ui_data2";
     public static final int CARD_PREVIEW_DISABLED = 0;
     public static final int CARD_PREVIEW_MUTED = 1;
@@ -114,6 +116,8 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
     private boolean mIsChannelsFilterEnabled;
     private boolean mIsChannelSearchBarEnabled;
     private boolean mIsPinnedChannelRowsEnabled;
+    private LoadingAnimation mLoadingAnimation;
+    private LoadingAnimationColor mLoadingAnimationColor;
     private int mCardPreviewType;
     private final Runnable mPersistStateInt = this::persistStateInt;
     private boolean mIsUnlocalizedTitlesEnabled;
@@ -340,6 +344,82 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
         persistState();
     }
 
+    public enum LoadingAnimation {
+        DEFAULT(R.string.default_option),
+        MODERN(R.string.loading_animation_modern),
+        ORBIT(R.string.loading_animation_orbit),
+        PULSE(R.string.loading_animation_pulse),
+        WAVE(R.string.loading_animation_wave),
+        PENDULUM(R.string.loading_animation_pendulum),
+        RADAR(R.string.loading_animation_radar);
+
+        public final int nameResId;
+
+        LoadingAnimation(int nameResId) {
+            this.nameResId = nameResId;
+        }
+
+        static LoadingAnimation fromName(String name) {
+            for (LoadingAnimation style : values()) {
+                if (style.name().equals(name)) {
+                    return style;
+                }
+            }
+            return DEFAULT;
+        }
+    }
+
+    public LoadingAnimation getLoadingAnimation() {
+        return mLoadingAnimation;
+    }
+
+    public void setLoadingAnimation(LoadingAnimation style) {
+        if (style != mLoadingAnimation) {
+            mLoadingAnimation = style;
+            mPrefs.setProfileData(LOADING_ANIMATION, style.name());
+        }
+    }
+
+    public enum LoadingAnimationColor {
+        DEFAULT(R.string.default_option, 0),
+        RED(R.string.color_scheme_red, 0xFFFF0000),
+        BLUE(R.string.color_scheme_blue, 0xFF4DA3FF),
+        GREY(R.string.loading_animation_grey, 0xFFB0B0B0),
+        WHITE(R.string.loading_animation_white, 0xFFFFFFFF),
+        ORANGE(R.string.loading_animation_orange, 0xFFFF9800),
+        YELLOW(R.string.loading_animation_yellow, 0xFFFFDF3D),
+        GREEN(R.string.loading_animation_green, 0xFF21884A),
+        PURPLE(R.string.loading_animation_purple, 0xFFB68AFF);
+
+        public final int nameResId;
+        public final int color;
+
+        LoadingAnimationColor(int nameResId, int color) {
+            this.nameResId = nameResId;
+            this.color = color;
+        }
+
+        static LoadingAnimationColor fromName(String name) {
+            for (LoadingAnimationColor value : values()) {
+                if (value.name().equals(name)) {
+                    return value;
+                }
+            }
+            return DEFAULT;
+        }
+    }
+
+    public LoadingAnimationColor getLoadingAnimationColor() {
+        return mLoadingAnimationColor;
+    }
+
+    public void setLoadingAnimationColor(LoadingAnimationColor color) {
+        if (color != mLoadingAnimationColor) {
+            mLoadingAnimationColor = color;
+            mPrefs.setProfileData(LOADING_ANIMATION_COLOR, color.name());
+        }
+    }
+
     public int getCardPreviewType() {
         return mCardPreviewType;
     }
@@ -424,6 +504,8 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
     }
 
     private void restoreState() {
+        mLoadingAnimation = LoadingAnimation.fromName(mPrefs.getProfileData(LOADING_ANIMATION));
+        mLoadingAnimationColor = LoadingAnimationColor.fromName(mPrefs.getProfileData(LOADING_ANIMATION_COLOR));
         String data = mPrefs.getProfileData(MAIN_UI_DATA);
 
         String[] split = Helpers.splitData(data);

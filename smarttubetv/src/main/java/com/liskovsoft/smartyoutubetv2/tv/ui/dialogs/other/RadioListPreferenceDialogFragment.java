@@ -1,22 +1,37 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other;
 
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.leanback.widget.VerticalGridView;
 import androidx.preference.ListPreference;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.RecyclerView.Adapter;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData.LoadingAnimation;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData.LoadingAnimationColor;
 import com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.preference.LeanbackListPreferenceDialogFragment;
+import com.liskovsoft.smartyoutubetv2.tv.ui.widgets.progress.LoadingProgressBar;
 import com.liskovsoft.smartyoutubetv2.tv.util.ViewUtil;
 
 public class RadioListPreferenceDialogFragment extends LeanbackListPreferenceDialogFragment {
+    public static final String LOADING_ANIMATION_KEY = "loading_animation_options";
+    public static final String LOADING_ANIMATION_COLOR_KEY = "loading_animation_color_options";
     private boolean mIsTransparent;
 
     @Override
     public Adapter<ViewHolder> onCreateAdapter() {
+        Bundle args = getArguments();
+        String key = args != null ? args.getString(ARG_KEY) : null;
+        boolean previewColors = LOADING_ANIMATION_COLOR_KEY.equals(key);
+        if (previewColors || LOADING_ANIMATION_KEY.equals(key)) {
+            return new LoadingAnimationAdapter(mEntries, mEntryValues, mInitialSelection, previewColors);
+        }
         return new AdapterRadio(mEntries, mEntryValues, mInitialSelection);
     }
 
@@ -69,6 +84,65 @@ public class RadioListPreferenceDialogFragment extends LeanbackListPreferenceDia
         }
 
         return 0;
+    }
+
+    private class LoadingAnimationAdapter extends AdapterRadio {
+        // The settings presenter builds this list by iterating the same enum.
+        private final LoadingAnimation[] mStyles = LoadingAnimation.values();
+        private final LoadingAnimationColor[] mColors = LoadingAnimationColor.values();
+        private final boolean mPreviewColors;
+
+        LoadingAnimationAdapter(CharSequence[] entries, CharSequence[] entryValues, CharSequence selection, boolean previewColors) {
+            super(entries, entryValues, selection);
+            mPreviewColors = previewColors;
+        }
+
+        @NonNull
+        @Override
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View row = LayoutInflater.from(parent.getContext()).inflate(
+                    androidx.leanback.preference.R.layout.leanback_list_preference_item_single, parent, false);
+            return new LoadingAnimationViewHolder(row, this);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+            super.onBindViewHolder(holder, position);
+            MainUIData data = MainUIData.instance(holder.itemView.getContext());
+            LoadingAnimation style = mPreviewColors ? data.getLoadingAnimation() : mStyles[position];
+            LoadingAnimationColor color = mPreviewColors ? mColors[position] : data.getLoadingAnimationColor();
+            ((LoadingAnimationViewHolder) holder).bindPreview(style, color);
+        }
+    }
+
+    private static class LoadingAnimationViewHolder extends ViewHolder {
+        private final LoadingProgressBar mPreview;
+
+        LoadingAnimationViewHolder(View row, OnItemClickListener listener) {
+            super(row, listener);
+            LinearLayout container = (LinearLayout) getContainer();
+            mPreview = new LoadingProgressBar(container.getContext(), false);
+            mPreview.setFocusable(false);
+            mPreview.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            mPreview.setVisibility(View.INVISIBLE);
+
+            float density = container.getResources().getDisplayMetrics().density;
+            int size = Math.round(32 * density);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(size, size);
+            params.gravity = Gravity.CENTER_VERTICAL;
+            params.setMarginStart(Math.round(12 * density));
+            container.addView(mPreview, params);
+            container.setOnFocusChangeListener((view, hasFocus) -> updatePreviewVisibility(hasFocus));
+        }
+
+        void bindPreview(LoadingAnimation style, LoadingAnimationColor color) {
+            mPreview.setLoadingAnimation(style, color);
+            updatePreviewVisibility(getContainer().hasFocus());
+        }
+
+        private void updatePreviewVisibility(boolean hasFocus) {
+            mPreview.setVisibility(hasFocus ? View.VISIBLE : View.INVISIBLE);
+        }
     }
 
     /**

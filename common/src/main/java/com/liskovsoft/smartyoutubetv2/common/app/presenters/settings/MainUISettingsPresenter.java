@@ -5,6 +5,7 @@ import android.os.Build;
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.sharedutils.helpers.MessageHelpers;
 import com.liskovsoft.smartyoutubetv2.common.R;
+import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionCategory;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.OptionItem;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.UiOptionItem;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.AppDialogPresenter;
@@ -14,6 +15,8 @@ import com.liskovsoft.smartyoutubetv2.common.prefs.DeArrowData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.GeneralData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData.ColorScheme;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData.LoadingAnimation;
+import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData.LoadingAnimationColor;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.common.utils.ClickbaitRemover;
 
@@ -50,6 +53,7 @@ public class MainUISettingsPresenter extends BasePresenter<Void> {
 
         appendTopButtonsCategory(settingsPresenter);
         appendColorScheme(settingsPresenter);
+        appendLoadingAnimationMenu(settingsPresenter);
         if (Build.VERSION.SDK_INT > 19) {
             appendCardTextScrollSpeed(settingsPresenter);
         }
@@ -108,6 +112,41 @@ public class MainUISettingsPresenter extends BasePresenter<Void> {
         }
 
         return styleOptions;
+    }
+
+    private void appendLoadingAnimationMenu(AppDialogPresenter settingsPresenter) {
+        String title = getContext().getString(R.string.loading_animation);
+        settingsPresenter.appendSingleButton(UiOptionItem.from(title, option -> {
+            appendLoadingAnimationStyle(settingsPresenter);
+            appendLoadingAnimationColor(settingsPresenter);
+            settingsPresenter.showDialog(title);
+        }));
+    }
+
+    private void appendLoadingAnimationStyle(AppDialogPresenter settingsPresenter) {
+        List<OptionItem> options = new ArrayList<>();
+
+        for (LoadingAnimation style : LoadingAnimation.values()) {
+            options.add(UiOptionItem.from(getContext().getString(style.nameResId),
+                    option -> mMainUIData.setLoadingAnimation(style),
+                    mMainUIData.getLoadingAnimation() == style));
+        }
+
+        settingsPresenter.appendCategory(OptionCategory.from(R.string.loading_animation, OptionCategory.TYPE_RADIO_LIST,
+                getContext().getString(R.string.loading_animation_style), options));
+    }
+
+    private void appendLoadingAnimationColor(AppDialogPresenter settingsPresenter) {
+        List<OptionItem> options = new ArrayList<>();
+
+        for (LoadingAnimationColor color : LoadingAnimationColor.values()) {
+            options.add(UiOptionItem.from(getContext().getString(color.nameResId),
+                    option -> mMainUIData.setLoadingAnimationColor(color),
+                    mMainUIData.getLoadingAnimationColor() == color));
+        }
+
+        settingsPresenter.appendCategory(OptionCategory.from(R.string.loading_animation_color, OptionCategory.TYPE_RADIO_LIST,
+                getContext().getString(R.string.loading_animation_color), options));
     }
 
     private void appendCardPreviews(AppDialogPresenter settingsPresenter) {

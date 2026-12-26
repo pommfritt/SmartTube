@@ -15,6 +15,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.ChatPreference;
 import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.CommentsPreference;
+import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.RadioListPreferenceDialogFragment;
 import com.liskovsoft.smartyoutubetv2.tv.ui.dialogs.other.StringListPreference;
 
 import java.util.HashSet;
@@ -154,6 +155,11 @@ public class AppPreferenceManager {
         ListPreference pref = new ListPreference(mContext);
 
         initSingleSelectListPreference(category, pref);
+        if (category.id == R.string.loading_animation) {
+            pref.setKey(RadioListPreferenceDialogFragment.LOADING_ANIMATION_KEY);
+        } else if (category.id == R.string.loading_animation_color) {
+            pref.setKey(RadioListPreferenceDialogFragment.LOADING_ANIMATION_COLOR_KEY);
+        }
 
         return pref;
     }

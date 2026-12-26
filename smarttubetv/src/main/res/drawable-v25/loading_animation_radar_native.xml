@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="64dp" android:height="64dp"
+            android:viewportWidth="48" android:viewportHeight="48">
+            <path android:pathData="M24,6.5 a17.5,17.5 0 1,1 0,35 a17.5,17.5 0 1,1 0,-35 Z" android:strokeColor="#FFFFFFFF" android:strokeAlpha=".28" android:strokeWidth="1.25" />
+            <path android:pathData="M24,18 a6,6 0 1,1 0,12 a6,6 0 1,1 0,-12 Z M24,14 a10,10 0 1,1 0,20 a10,10 0 1,1 0,-20 Z M24,10 a14,14 0 1,1 0,28 a14,14 0 1,1 0,-28 Z" android:strokeColor="#FFFFFFFF" android:strokeAlpha=".26" android:strokeWidth=".8" />
+            <path android:pathData="M6.5,24 H41.5 M24,6.5 V41.5" android:strokeColor="#FFFFFFFF" android:strokeAlpha=".22" android:strokeWidth=".65" />
+            <group android:name="sweep" android:pivotX="24" android:pivotY="24">
+                <path android:pathData="M24,24 L21.2121,6.7235 A17.5,17.5 0 0,1 24.0000,6.5000 Z" android:fillColor="#FFFFFFFF" android:fillAlpha="0.88" />
+                <path android:pathData="M24,24 L18.4955,7.3883 A17.5,17.5 0 0,1 21.2121,6.7235 Z" android:fillColor="#FFFFFFFF" android:fillAlpha="0.74" />
+                <path android:pathData="M24,24 L15.9194,8.4773 A17.5,17.5 0 0,1 18.4955,7.3883 Z" android:fillColor="#FFFFFFFF" android:fillAlpha="0.60" />
+                <path android:pathData="M24,24 L13.5497,9.9628 A17.5,17.5 0 0,1 15.9194,8.4773 Z" android:fillColor="#FFFFFFFF" android:fillAlpha="0.46" />
+                <path android:pathData="M24,24 L11.4470,11.8069 A17.5,17.5 0 0,1 13.5497,9.9628 Z" android:fillColor="#FFFFFFFF" android:fillAlpha="0.32" />
+                <path android:pathData="M24,24 L9.6648,13.9624 A17.5,17.5 0 0,1 11.4470,11.8069 Z" android:fillColor="#FFFFFFFF" android:fillAlpha="0.18" />
+            </group>
+            <path android:pathData="M24,22 a2,2 0 1,1 0,4 a2,2 0 1,1 0,-4 Z" android:fillColor="#FFFFFFFF" />
+        </vector>
+    </aapt:attr>
+    <target android:name="sweep">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="rotation" android:duration="1600" android:valueFrom="0" android:valueTo="360" android:valueType="floatType" android:repeatCount="infinite" android:interpolator="@android:anim/linear_interpolator" />
+        </aapt:attr>
+    </target>
+</animated-vector>
